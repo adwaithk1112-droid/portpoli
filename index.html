@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>life calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+      <div class="container">
+          <div class="heading">
+             <h2>Days lived calculator</h2>
+             <p>Enter your DOB:</p>  
+      </div>
+      <input type=date class="dob_ip" id="dob_ip">
+      <button class="btn" onclick="calculatedate()">Calculate</button>
+      <div class="result" id="res">
+
+          </div>
+      </div>
+      <script>
+        function calculatedate(){
+            const dob=document.getElementById('dob_ip').value;
+            console.log(dob);
+            if(!dob){
+                document.getElementById('res').innerText="Please select a date";
+                return;
+            }
+            const dateobj=new Date(dob);
+            const today=new Date();
+           console.log(today);
+            const datediff=Math.abs(today-dateobj);
+           console.log(datediff);
+           const daydiff=Math.ceil(datediff/(1000 * 60 * 60 * 24));
+           console.log(daydiff);
+           document.getElementById('res').innerText=`you have lived ${daydiff}`;
+           return;
+        }
+      </script>
+</body>
+</html>
